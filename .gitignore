@@ -1,0 +1,30 @@
+# Python internals
+__pycache__/
+*.pyc
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Data & Config
+localtrust.db
+.env
+
+# Distribution / Packaging
+dist/
+build/
+*.egg-info/
+
+# Testing & Linting
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/
+.nvim/
+
