@@ -11,7 +11,7 @@ LocalTrust AI is a minimal backend that:
 
 ---
 
-## Why this exists (2026 reality)
+## Why this exists 
 AI is everywhere, but organizations struggle with:
 - “Why did the model decide this?”
 - “Which version made this decision?”
@@ -71,41 +71,8 @@ curl -s "http://127.0.0.1:8000/audits?limit=25" \
 - API key via `X-API-Key` in config.
 - Store models in DB (SQLite) as bytes; in production move to object storage + checks.
 
-## Roadmap
-
-- Support categorical/text features
-- SHAP/LIME optional explainer plugin
-- Model version policies (semver + “active” alias)
-- Drift detection (input distribution + alert)
-- Signed events (Ed25519) + exportable proofs
-- UI dashboard (React)
-- Packs: Finance / Health / Public Admin compliance templates
-
 ## License
 
 MIT
 
 ---
-
-## Architecture
-
-```mermaid
-flowchart LR
-  Client[Client / App / Service] -->|POST /infer| API[FastAPI Gateway]
-
-  API --> Auth[X-API-Key / Auth Layer]
-  API --> Registry[Model Registry]
-  API --> Expl[Explainer]
-  API --> Ledger[Audit Ledger Writer]
-
-  Registry --> DB[(SQLite/Postgres)]
-  Ledger --> DB
-
-  subgraph DB[(Storage)]
-    M[ModelArtifact: bytes + sha256]
-    A[AuditEvent: input/output/explain + hash-chain]
-  end
-
-  API -->|GET /audits| AuditAPI[Audit Query]
-  AuditAPI --> DB
-```
